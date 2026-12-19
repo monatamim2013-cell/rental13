@@ -1,0 +1,477 @@
+{
+  "entities": {
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Root workspace container owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "createdAt", "updatedAt"]
+    },
+    "PublicShowcase": {
+      "title": "PublicShowcase",
+      "description": "Public non-PII visitor showcase containing office info and available vehicles summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "officeNameAr": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "officeNameKu": { "type": "string", "maxLength": 120 },
+        "officeNameEn": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 250 },
+        "kurdishAddress": { "type": "string", "maxLength": 250 },
+        "englishAddress": { "type": "string", "maxLength": 250 },
+        "phones": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "mapUrl": { "type": "string", "maxLength": 800 },
+        "websiteUrl": { "type": "string", "maxLength": 800 },
+        "logoMediaId": { "type": "string", "maxLength": 128 },
+        "currency": { "type": "string", "enum": ["$", "€", "£", "IQD"] },
+        "totalFleetCount": { "type": "number" },
+        "availableCount": { "type": "number" },
+        "showcaseJson": { "type": "string", "maxLength": 45000 },
+        "isSetup": { "type": "boolean" },
+        "isExpired": { "type": "boolean" },
+        "isActivated": { "type": "boolean" },
+        "expiryMessage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "officeNameAr", "currency", "totalFleetCount", "availableCount", "createdAt", "updatedAt"]
+    },
+    "PublicMediaItem": {
+      "title": "PublicMediaItem",
+      "description": "Public showcase image asset (office logo, carousel slides, vehicle showcase photos).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dataUrl": { "type": "string", "minLength": 10, "maxLength": 400000 },
+        "kind": { "type": "string", "enum": ["logo", "carousel", "vehicle_showcase"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dataUrl", "kind", "createdAt", "updatedAt"]
+    },
+    "OfficeSettings": {
+      "title": "OfficeSettings",
+      "description": "Office branding, print header details, sequential counters, and extended operational config.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "officeNameAr": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "officeSubtitleAr": { "type": "string", "maxLength": 120 },
+        "officeAddressAr": { "type": "string", "maxLength": 200 },
+        "officeNameKu": { "type": "string", "maxLength": 120 },
+        "officeSubtitleKu": { "type": "string", "maxLength": 120 },
+        "officeAddressKu": { "type": "string", "maxLength": 200 },
+        "officeNameEn": { "type": "string", "maxLength": 120 },
+        "officeSubtitleEn": { "type": "string", "maxLength": 120 },
+        "officeAddressEn": { "type": "string", "maxLength": 200 },
+        "phones": { "type": "string", "maxLength": 120 },
+        "managerName": { "type": "string", "maxLength": 120 },
+        "nextContractNo": { "type": "number" },
+        "nextBookingNo": { "type": "number" },
+        "extraConfigJson": { "type": "string", "maxLength": 25000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "officeNameAr", "managerName", "nextContractNo", "nextBookingNo", "createdAt", "updatedAt"]
+    },
+    "OfficePrivateConfig": {
+      "title": "OfficePrivateConfig",
+      "description": "Owner-only security config holding salted admin PIN hash and tax rate.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminPinHash": { "type": "string", "maxLength": 300 },
+        "taxPercent": { "type": "number" },
+        "licenseActive": { "type": "boolean" },
+        "licenseExpiryDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "createdAt", "updatedAt"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Vehicle inventory record in fleet/warehouse.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "regNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "group": { "type": "string", "maxLength": 80 },
+        "color": { "type": "string", "maxLength": 60 },
+        "modelYear": { "type": "string", "maxLength": 20 },
+        "vehicleValue": { "type": "string", "maxLength": 40 },
+        "chassisNo": { "type": "string", "maxLength": 80 },
+        "registrationNo": { "type": "string", "maxLength": 80 },
+        "registrationExpiry": { "type": "string", "maxLength": 40 },
+        "currentKm": { "type": "string", "maxLength": 40 },
+        "currentFuel": { "type": "string", "maxLength": 40 },
+        "defaultDailyRate": { "type": "number" },
+        "defaultCurrency": { "type": "string", "enum": ["$", "€", "£", "IQD"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "frontRegMediaId": { "type": "string", "maxLength": 128 },
+        "backRegMediaId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["available", "rented", "booked", "cleaning", "maintenance"] },
+        "activeContractId": { "type": "string", "maxLength": 128 },
+        "detailsJson": { "type": "string", "maxLength": 12000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "regNo", "brand", "status", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer directory record with ID/license details and blacklist status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "isBlacklisted": { "type": "boolean" },
+        "totalRentals": { "type": "number" },
+        "dataJson": { "type": "string", "maxLength": 8000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fullName", "phone", "isBlacklisted", "totalRentals", "createdAt", "updatedAt"]
+    },
+    "Contract": {
+      "title": "Contract",
+      "description": "Vehicle rental contract record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contractNo": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "completed", "cancelled"] },
+        "rentalMode": { "type": "string", "enum": ["days", "hours"] },
+        "vehicleId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "regNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "lesseeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "durationCount": { "type": "number" },
+        "startDateTime": { "type": "string", "maxLength": 60 },
+        "endDateTime": { "type": "string", "maxLength": 60 },
+        "currency": { "type": "string", "enum": ["$", "€", "£", "IQD"] },
+        "unitRate": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "remainingAmount": { "type": "number" },
+        "insuranceAmount": { "type": "number" },
+        "insuranceCurrency": { "type": "string", "enum": ["$", "€", "£", "IQD"] },
+        "extraJson": { "type": "string", "maxLength": 20000 },
+        "returnJson": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "contractNo", "status", "rentalMode", "vehicleId", "regNo", "lesseeName", "durationCount", "startDateTime", "endDateTime", "currency", "totalAmount", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Vehicle booking/reservation record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingNo": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "pending", "confirmed", "converted", "cancelled"] },
+        "vehicleId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "regNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "group": { "type": "string", "maxLength": 80 },
+        "color": { "type": "string", "maxLength": 60 },
+        "modelYear": { "type": "string", "maxLength": 20 },
+        "lesseeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "applicantName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "days": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 60 },
+        "endDate": { "type": "string", "maxLength": 60 },
+        "expiryDate": { "type": "string", "maxLength": 60 },
+        "currency": { "type": "string", "enum": ["$", "€", "£", "IQD"] },
+        "dailyRate": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "depositAmount": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "photoMediaId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "bookingNo", "status", "vehicleId", "regNo", "lesseeName", "days", "startDate", "endDate", "currency", "totalAmount", "createdAt", "updatedAt"]
+    },
+    "InsuranceRecord": {
+      "title": "InsuranceRecord",
+      "description": "Security deposit tracking after vehicle return.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contractId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "contractNo": { "type": "number" },
+        "regNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "group": { "type": "string", "maxLength": 80 },
+        "color": { "type": "string", "maxLength": 60 },
+        "modelYear": { "type": "string", "maxLength": 20 },
+        "lesseeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "altPhone": { "type": "string", "maxLength": 50 },
+        "exitDate": { "type": "string", "maxLength": 60 },
+        "returnDate": { "type": "string", "maxLength": 60 },
+        "reviewDate": { "type": "string", "maxLength": 60 },
+        "depositAmount": { "type": "number" },
+        "depositCurrency": { "type": "string", "enum": ["$", "€", "£", "IQD"] },
+        "status": { "type": "string", "enum": ["pending", "returned", "transferred"] },
+        "receiverName": { "type": "string", "maxLength": 120 },
+        "deductionNotes": { "type": "string", "maxLength": 500 },
+        "returnedAmount": { "type": "number" },
+        "transferredToContractNo": { "type": "number" },
+        "deliveredAt": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "contractId", "contractNo", "regNo", "lesseeName", "returnDate", "reviewDate", "depositAmount", "depositCurrency", "status", "createdAt", "updatedAt"]
+    },
+    "TrafficFine": {
+      "title": "TrafficFine",
+      "description": "Traffic fine record with second-level vehicle custody attribution.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fineNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "vehicleId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "vehicleCode": { "type": "string", "maxLength": 40 },
+        "plateNumber": { "type": "string", "maxLength": 40 },
+        "vehicleLabel": { "type": "string", "maxLength": 140 },
+        "violationDate": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "violationTime": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["$", "€", "£", "IQD"] },
+        "location": { "type": "string", "maxLength": 160 },
+        "reason": { "type": "string", "maxLength": 200 },
+        "matchedContractId": { "type": "string", "maxLength": 128 },
+        "matchedContractNo": { "type": "number" },
+        "matchedCustomerId": { "type": "string", "maxLength": 128 },
+        "matchedCustomerName": { "type": "string", "maxLength": 120 },
+        "matchedCustomerPhone": { "type": "string", "maxLength": 50 },
+        "responsibility": { "type": "string", "enum": ["customer", "office_custody", "unknown"] },
+        "status": { "type": "string", "enum": ["pending", "charged", "paid_by_office", "appealed"] },
+        "deductedFromDeposit": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "recordedBy": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fineNo", "vehicleId", "violationDate", "violationTime", "amount", "currency", "responsibility", "status", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Financial payment or deposit receipt record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "receiptNo": { "type": "number" },
+        "contractId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "contractNo": { "type": "number" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "kind": { "type": "string", "enum": ["rental_payment", "deposit_in", "deposit_refund", "extension_fee", "fine_deduction"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["$", "€", "£", "IQD"] },
+        "method": { "type": "string", "maxLength": 30 },
+        "paymentDate": { "type": "string", "maxLength": 30 },
+        "note": { "type": "string", "maxLength": 300 },
+        "recordedBy": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "receiptNo", "contractId", "contractNo", "kind", "amount", "currency", "method", "paymentDate", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Vehicle-linked financial expense record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vehicleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vehicleCode": { "type": "string", "maxLength": 40 },
+        "vehicleLabel": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "vendor": { "type": "string", "maxLength": 120 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["$", "€", "£", "IQD"] },
+        "odometer": { "type": "number" },
+        "expenseDate": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "note": { "type": "string", "maxLength": 400 },
+        "recordedBy": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "vehicleId", "category", "title", "amount", "currency", "expenseDate", "createdAt", "updatedAt"]
+    },
+    "EmployeeAccount": {
+      "title": "EmployeeAccount",
+      "description": "Staff account with salted PIN hash and monthly salary.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "pinHash": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "salary": { "type": "number" },
+        "salaryCurrency": { "type": "string", "enum": ["$", "€", "£", "IQD"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "pinHash", "salary", "createdAt", "updatedAt"]
+    },
+    "HrEntry": {
+      "title": "HrEntry",
+      "description": "Employee HR entry (advance, deduction, bonus, leave).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "employeeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "kind": { "type": "string", "enum": ["advance", "deduction", "bonus", "leave"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["$", "€", "£", "IQD"] },
+        "entryDate": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "note": { "type": "string", "maxLength": 300 },
+        "recordedBy": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "employeeId", "employeeName", "kind", "amount", "currency", "entryDate", "createdAt", "updatedAt"]
+    },
+    "VoucherRecord": {
+      "title": "VoucherRecord",
+      "description": "Accounting voucher record (receipt, payment, journal).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "voucherNo": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "kind": { "type": "string", "enum": ["receipt", "payment", "journal"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["$", "€", "£", "IQD"] },
+        "partyName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 300 },
+        "method": { "type": "string", "maxLength": 30 },
+        "voucherDate": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "recordedBy": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "voucherNo", "kind", "amount", "currency", "partyName", "voucherDate", "createdAt", "updatedAt"]
+    },
+    "AuditLogRecord": {
+      "title": "AuditLogRecord",
+      "description": "Immutable operational audit trail entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "enum": ["contract", "booking", "return", "extend", "fine", "expense", "vehicle", "admin", "hr"] },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "actorRole": { "type": "string", "enum": ["ADMIN", "EMPLOYEE"] },
+        "target": { "type": "string", "maxLength": 160 },
+        "details": { "type": "string", "maxLength": 400 },
+        "timestampDisplay": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "action", "category", "actorName", "actorRole", "timestampDisplay", "createdAt", "updatedAt"]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "Private compressed image asset for vehicle documents and client photos.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dataUrl": { "type": "string", "minLength": 10, "maxLength": 400000 },
+        "kind": { "type": "string", "enum": ["vehicle_front", "vehicle_back", "client_photo", "booking_photo", "vehicle_doc"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dataUrl", "kind", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/publicShowcases/{workspaceId}": {
+      "schema": { "$ref": "#/entities/PublicShowcase" },
+      "description": "Public non-PII visitor portal document."
+    },
+    "/publicShowcases/{workspaceId}/publicMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/PublicMediaItem" },
+      "description": "Public showcase media assets."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Root workspace document per authenticated user."
+    },
+    "/workspaces/{workspaceId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/OfficeSettings" },
+      "description": "Office print settings and auto-increment counters."
+    },
+    "/workspaces/{workspaceId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/OfficePrivateConfig" },
+      "description": "Owner-only security PIN hash and tax settings."
+    },
+    "/workspaces/{workspaceId}/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Fleet vehicles inventory."
+    },
+    "/workspaces/{workspaceId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer directory."
+    },
+    "/workspaces/{workspaceId}/contracts/{contractId}": {
+      "schema": { "$ref": "#/entities/Contract" },
+      "description": "Rental contracts."
+    },
+    "/workspaces/{workspaceId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Vehicle bookings/reservations."
+    },
+    "/workspaces/{workspaceId}/insuranceRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/InsuranceRecord" },
+      "description": "Insurance deposit return records."
+    },
+    "/workspaces/{workspaceId}/fines/{fineId}": {
+      "schema": { "$ref": "#/entities/TrafficFine" },
+      "description": "Traffic fines and second-level custody matching."
+    },
+    "/workspaces/{workspaceId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment and deposit receipts."
+    },
+    "/workspaces/{workspaceId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Maintenance and office expenses."
+    },
+    "/workspaces/{workspaceId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/EmployeeAccount" },
+      "description": "Staff accounts with salted PIN hashes."
+    },
+    "/workspaces/{workspaceId}/hrEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/HrEntry" },
+      "description": "Staff HR advances, bonuses, deductions, leaves."
+    },
+    "/workspaces/{workspaceId}/vouchers/{voucherId}": {
+      "schema": { "$ref": "#/entities/VoucherRecord" },
+      "description": "Accounting vouchers."
+    },
+    "/workspaces/{workspaceId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogRecord" },
+      "description": "Immutable operational audit logs."
+    },
+    "/workspaces/{workspaceId}/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Private image assets for vehicle documents and client photos."
+    }
+  }
+}

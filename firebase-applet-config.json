@@ -1,0 +1,12 @@
+{
+  "projectId": "rtm-rental",
+  "appId": "1:101879609599:web:60ae5fd4acaa0142a774ca",
+  "apiKey": "AIzaSyAdWngYhNtowz-M6u6Om_ZC8rE2LpxWY10",
+  "authDomain": "rtm-rental.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "rtm-rental.firebasestorage.app",
+  "messagingSenderId": "101879609599",
+  "measurementId": "",
+  "oAuthClientId": "",
+  "recaptchaSiteKey": ""
+}

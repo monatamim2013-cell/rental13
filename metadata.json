@@ -1,0 +1,10 @@
+{
+  "name": "rTm لتأجير السيارات",
+  "description": "نظام متكامل لإدارة مكاتب تأجير السيارات: المستودع والمركبات، عقود الإيجار اليومية وبالساعات، الحجوزات، استرجاع المركبات وإدارة التأمينات مع طباعة الوصولات والعقود.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
